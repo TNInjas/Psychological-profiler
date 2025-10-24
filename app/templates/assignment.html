@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">Psychological Assessment</h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <h6>📋 Assessment Instructions:</h6>
+                    <ul class="mb-0">
+                        <li>Answer all 6 questions honestly</li>
+                        <li>There are no right or wrong answers</li>
+                        <li>Your responses will be analyzed by AI to create your psychological profile</li>
+                        <li>This takes about 2-3 minutes to complete</li>
+                    </ul>
+                </div>
+
+                <form method="POST" action="{{ url_for('auth.assignment') }}">
+                    <!-- Question 1 -->
+                    <div class="question-card card mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title">Question 1</h5>
+                            <p class="card-text fw-bold">When learning complex new information, what approach works best for you?</p>
+                            <textarea class="form-control" name="Q1_answer" rows="3" 
+                                      placeholder="Describe your preferred learning approach..." required></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Question 2 -->
+                    <div class="question-card card mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title">Question 2</h5>
+                            <p class="card-text fw-bold">How do you typically approach solving difficult problems?</p>
+                            <textarea class="form-control" name="Q2_answer" rows="3" 
+                                      placeholder="Describe your problem-solving process..." required></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Question 3 -->
+                    <div class="question-card card mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title">Question 3</h5>
+                            <p class="card-text fw-bold">What type of learning environment helps you concentrate best?</p>
+                            <textarea class="form-control" name="Q3_answer" rows="3" 
+                                      placeholder="Describe your ideal learning environment..." required></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Question 4 -->
+                    <div class="question-card card mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title">Question 4</h5>
+                            <p class="card-text fw-bold">When you encounter challenging concepts, what is your immediate reaction?</p>
+                            <textarea class="form-control" name="Q4_answer" rows="3" 
+                                      placeholder="Describe how you handle challenges..." required></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Question 5 -->
+                    <div class="question-card card mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title">Question 5</h5>
+                            <p class="card-text fw-bold">How do you prefer to receive feedback on your work?</p>
+                            <textarea class="form-control" name="Q5_answer" rows="3" 
+                                      placeholder="Describe your feedback preferences..." required></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Question 6 -->
+                    <div class="question-card card mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title">Question 6</h5>
+                            <p class="card-text fw-bold">What motivates you most when learning something new?</p>
+                            <textarea class="form-control" name="Q6_answer" rows="3" 
+                                      placeholder="Describe your main motivation factors..." required></textarea>
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            Submit Assessment & Generate Profile
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
